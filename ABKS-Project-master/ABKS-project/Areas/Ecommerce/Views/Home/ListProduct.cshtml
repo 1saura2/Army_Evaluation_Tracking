@@ -1,0 +1,213 @@
+﻿@model IEnumerable<ABKS_project.Areas.Ecommerce.Models.Product>
+
+<style>
+    .btn-get-started {
+        padding: 10px 20px;
+        margin-top: 20px;
+        font-size: 16px;
+        font-weight: bold;
+        color: #fff;
+        background: linear-gradient(45deg, #ff416c, #ff4b2b);
+        border: none;
+        border-radius: 30px;
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        text-align: center;
+    }
+
+        .btn-get-started:hover {
+            background: linear-gradient(45deg, #ff4b2b, #ff416c);
+            box-shadow: 0 15px 20px rgba(0, 0, 0, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-get-started:active {
+            transform: translateY(1px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+
+    .img-thumbnail {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+    }
+
+    .list-group-item {
+        display: flex;
+        align-items: center;
+    }
+
+        .list-group-item img {
+            margin-right: 15px;
+        }
+
+    .alert-warning {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 1000;
+        padding: 20px;
+        width: 300px;
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+        border-radius: 5px;
+    }
+</style>
+
+<!-- ======= Product Section ======= -->
+<section id="portfolio" class="portfolio sections-bg">
+    <div class="container" data-aos="fade-up">
+        <div class="section-header">
+            <h2>Our Products</h2>
+            <p>Gear up with our high-quality gear, stylish clothes, and essential accessories for any adventure. From durable backpacks to versatile activewear, we've got what you need to conquer the outdoors in comfort and style. Shop now and gear up confidently for your next journey.</p>
+        </div>
+
+        <div class="portfolio-isotope" data-portfolio-filter="*" data-portfolio-layout="masonry" data-portfolio-sort="original-order" data-aos="fade-up" data-aos-delay="100">
+            <div>
+                <ul class="portfolio-flters">
+                    <li data-filter="*" class="filter-active">All</li>
+                    <li data-filter=".filter-equipment">Equipments</li>
+                    <li data-filter=".filter-clothes">Clothes</li>
+                    <li data-filter=".filter-others">Others</li>
+                </ul>
+            </div>
+
+            <div class="row gy-4 portfolio-container">
+                @foreach (var item in Model)
+                {
+                    var filterClass = "";
+                    if (item.ProductCategory != null)
+                    {
+                        if (item.ProductCategory.CategoryName == "Equipments")
+                        {
+                            filterClass = "filter-equipment";
+                        }
+                        else if (item.ProductCategory.CategoryName == "Clothes")
+                        {
+                            filterClass = "filter-clothes";
+                        }
+                        else
+                        {
+                            filterClass = "filter-others";
+                        }
+                    }
+
+                    <div class="col-xl-4 col-md-6 portfolio-item @filterClass">
+                        <div class="portfolio-wrap">
+                            <a href="~/Images/Products/@item.ProductImg" data-gallery="portfolio-gallery-app" class="glightbox">
+                                <img src="~/Images/Products/@item.ProductImg" class="img-fluid" alt="@item.ProductName">
+                            </a>
+                            <div class="portfolio-info">
+                                <h4><a href="portfolio-details.html" title="More Details">@item.ProductName</a></h4>
+                                <p>@item.ProductDescription</p>
+                                <span class="me-3">Rs. @item.ProductPrice</span>
+                                <button class="btn-get-started" onclick="add(@item.ProductId)" data-id="@item.ProductId" data-name="@item.ProductName" data-image="~/Images/Products/@item.ProductImg" data-price="@item.ProductPrice">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Bootstrap 5 Modal -->
+<div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="cartModalLabel">Your Cart</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="cartItemsContainer">
+                    <p>Your cart is empty</p>
+                </div>
+                <div id="totalPriceContainer">
+                    <p>Total Price: <span id="totalPrice">Rs. 0</span></p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="checkoutButton">Checkout</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        async function add(ProductId) {
+            var isLoggedIn = '@User.Identity.IsAuthenticated'.toLowerCase() === 'true';
+
+            if (!isLoggedIn) {
+                // Blur and dim background
+                $('body').addClass('blur-background');
+
+                // Display warning message
+                var warningMessage = $('<div class="alert alert-warning text-center" role="alert">Please Login First!!</div>');
+                $('body').append(warningMessage);
+
+                // Remove blur and dim effect, and warning message after 1 second
+                setTimeout(function () {
+                    $('body').removeClass('blur-background');
+                    warningMessage.remove();
+                    // Redirect to login page
+                    window.location.href = "/Home/Login";
+                }, 1000);
+                return;
+            }
+
+            try {
+                $.ajax({
+                    url: `/Ecommerce/Home/AddItem`,
+                    type: 'GET',
+                    data: { productId: ProductId },
+                    success: function (result) {
+                        var cartCountEl = document.getElementById("cartCount");
+                        if (cartCountEl) {
+                            cartCountEl.innerHTML = result;
+                            window.location.href = "#cartCount";
+                        } else {
+                            console.log("Cart count element not found.");
+                        }
+                    },
+                    error: function (err) {
+                        console.log("Error:", err);
+                    }
+                });
+            } catch (err) {
+                console.log("Exception:", err);
+            }
+        }
+
+        $(document).ready(function () {
+            var isLoggedIn = '@User.Identity.IsAuthenticated'.toLowerCase() === 'true';
+
+            $('#checkoutButton').on('click', function () {
+                if (!isLoggedIn) {
+                    // Blur and dim background
+                    $('body').addClass('blur-background');
+
+                    // Display warning message
+                    var warningMessage = $('<div class="alert alert-warning text-center" role="alert">Please Login First!!!</div>');
+                    $('body').append(warningMessage);
+
+                    // Remove blur and dim effect, and warning message after 1 second
+                    setTimeout(function () {
+                        $('body').removeClass('blur-background');
+                        warningMessage.remove();
+                        // Redirect to login page
+                        window.location.href = "/Home/Login";
+                    }, 1000);
+                } else {
+                    alert('Proceed to checkout');
+                }
+            });
+        });
+    </script>
+}
