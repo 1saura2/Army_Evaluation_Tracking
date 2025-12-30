@@ -1,0 +1,534 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+@if (TempData["Register_Success"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @TempData["Register_Success"]
+    </div>
+}
+
+<section id="hero" class="hero">
+    <div class="container position-relative">
+        <div class="row gy-5" data-aos="fade-in">
+            <div class="col-lg-6 order-2 order-lg-1 d-flex flex-column justify-content-center text-center text-lg-start">
+                <h2>Welcome to <span>ABKS Army Training Center</span></h2>
+                <p>Sed autem laudantium dolores. Voluptatem itaque ea consequatur eveniet. Eum quas beatae cumque eum quaerat.</p>
+                <div class="d-flex justify-content-center justify-content-lg-start">
+                    <a asp-area="Home" asp-controller="Home" asp-action="Register" class="btn-get-started">Join With US</a>
+                    @* <a href="https://www.youtube.com/watch?v=xXcPd9afTCQ" class="glightbox btn-watch-video d-flex align-items-center"><i class="bi bi-play-circle"></i><span>Watch Video</span></a> *@
+                </div>
+            </div>
+            <div class="col-lg-6 order-1 order-lg-2">
+                <img src="~/Images/soldiers-in-action-4.svg" class="img-fluid" alt="" data-aos="zoom-out" data-aos-delay="100">
+            </div>
+        </div>
+    </div>
+
+    <div class="icon-boxes position-relative">
+        <div class="container position-relative">
+            <div class="row gy-4 mt-5">
+
+                <div class="col-xl-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="icon-box">
+                        <div class="icon"><i class="bi bi-easel"></i></div>
+                        <h4 class="title"><a href="" class="stretched-link">Tactics</a></h4>
+                        <p class="army-related-word">Strategies or plans designed to achieve a particular military outcome.</p>
+                    </div>
+                </div><!--End Icon Box -->
+
+                <div class="col-xl-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="icon-box">
+                        <div class="icon"><i class="bi bi-gem"></i></div>
+                        <h4 class="title"><a href="" class="stretched-link">Deployment</a></h4>
+                        <p class="army-related-word">The movement of troops or equipment to a location for military operations.</p>
+                    </div>
+                </div><!--End Icon Box -->
+
+                <div class="col-xl-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="icon-box">
+                        <div class="icon"><i class="bi bi-geo-alt"></i></div>
+                        <h4 class="title"><a href="" class="stretched-link">Reconnaissance</a></h4>
+                        <p class="army-related-word">The military observation of a region to locate an enemy or ascertain strategic features.</p>
+                    </div>
+                </div><!--End Icon Box -->
+
+                <div class="col-xl-3 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                    <div class="icon-box">
+                        <div class="icon"><i class="bi bi-command"></i></div>
+                        <h4 class="title"><a href="" class="stretched-link">Logistics</a></h4>
+                        <p class="army-related-word">The planning and execution of the movement and maintenance of military forces.</p>
+                    </div>
+                </div><!--End Icon Box -->
+
+            </div>
+        </div>
+    </div>
+
+    </div>
+</section>
+
+<main id="main">
+
+   
+    <!-- ======= Our Services Section ======= -->
+    <section id="services" class="services sections-bg">
+        <div class="container" data-aos="fade-up">
+
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <p>Our system offers a secure eCommerce platform, streamlined student enrollment, comprehensive evaluation tools, access to past videos and images, efficient physical exam scheduling, and essential guides for physical and mental fitness, ensuring a seamless and holistic user experience.</p>
+            </div>
+
+            <div class="row gy-4" data-aos="fade-up" data-aos-delay="100">
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-item  position-relative">
+                        <div class="icon">
+                            <i class="bi bi-activity"></i>
+                        </div>
+                        <br />
+                        <h3> Ultimate eCommerce Hub</h3>
+                        <p>A secure platform for purchasing a variety of products and services, featuring easy order tracking and customer support.</p>
+                        <a asp-area="Home" asp-controller=""target="_blank" asp-action="ReadMore" class="readmore stretched-link">Read more <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div><!-- End Service Item -->
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-item position-relative">
+                        <div class="icon">
+                            <i class="bi bi-broadcast"></i>
+                        </div> <br />
+                        <h3>Swift Enrollment Wizard</h3>
+                        <p>Streamlined online application and registration process for students, with tools for administrators to manage and communicate efficiently.</p>
+                        <a asp-area="Home" asp-controller=""target="_blank" asp-action="ReadMore" class="readmore stretched-link">Read more <i class="bi bi-arrow-right"></i></a>
+
+                    </div>
+                </div><!-- End Service Item -->
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-item position-relative">
+                        <div class="icon">
+                            <i class="bi bi-easel"></i>
+                        </div> <br />
+                        <h3>Smart Evaluation Suite</h3>
+                        <p>Comprehensive tools for assessing student performance through quizzes, assignments, and exams, with detailed progress tracking and feedback.</p>
+                        <a asp-area="Home" asp-controller=""target="_blank" asp-action="ReadMore" class="readmore stretched-link">Read more <i class="bi bi-arrow-right"></i></a>
+
+                    </div>
+                </div><!-- End Service Item -->
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-item position-relative">
+                        <div class="icon">
+                            <i class="bi bi-bounding-box-circles"></i>
+                        </div> <br />
+                        <h3>Media Vault Access</h3>
+                        <p>Easy access to a library of past videos and images for reviewing lectures, training sessions, and events to reinforce learning.</p>
+                        <a asp-area="Home" asp-controller="" target="_blank"asp-action="ReadMore" class="readmore stretched-link">Read more <i class="bi bi-arrow-right"></i></a>
+
+                    </div>
+                </div><!-- End Service Item -->
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-item position-relative">
+                        <div class="icon">
+                            <i class="bi bi-calendar4-week"></i>
+                        </div> <br />
+                        <h3>Fitness Test Scheduler</h3>
+                        <p>Efficient modules for scheduling and conducting physical exams or tests, complete with result recording and detailed reporting.</p>
+                        <a asp-area="Home" asp-controller="" target="_blank" asp-action="ReadMore" class="readmore stretched-link">Read more <i class="bi bi-arrow-right"></i></a>
+
+                    </div>
+                </div><!-- End Service Item -->
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-item position-relative">
+                        <div class="icon">
+                            <i class="bi bi-chat-square-text"></i>
+                        </div> <br />
+                        <h3>Wellness Guidebook</h3>
+                        <p> Comprehensive guides on physical and mental fitness, including workout plans, nutrition advice, and stress management tips for a healthier lifestyle.</p>
+                        <a asp-area="Home" asp-controller="" target="_blank" asp-action="ReadMore" class="readmore stretched-link">Read more <i class="bi bi-arrow-right"></i></a>
+
+                    </div>
+                </div><!-- End Service Item -->
+
+            </div>
+
+        </div>
+    </section><!--End our services section -->
+    <!--Start pdf section  -->
+
+    <div class="section-header">
+        <h2>PDF Download Here</h2>
+        <p>Aperiam dolorum et et wuia molestias qui eveniet numquam nihil porro incidunt dolores placeat sunt id nobis omnis tiledo stran delop</p>
+    </div>
+
+    <section id="pdf-download" class="pdf-section">
+        <div class="container" data-aos="fade-up">
+
+            <div class="row gy-4 pdf-list">
+
+                <!-- PDF Item 1 -->
+                <div class="col-xl-4 col-md-6 pdf-item">
+                    <div class="pdf-wrap">
+                        <img src="~/assets/pdf/Attendance.jpg" alt="PDF Image 1" class="img-fluid">
+                        <div class="pdf-info">
+                            <h4><a href="~/assets/pdf/Attendance_Criteria.pdf" download>Attendance Criteria</a></h4>
+                            <p>Lorem ipsum, dolor sit amet consectetur</p>
+                            <a href="~/assets/pdf/Attendance_Criteria.pdf" download><button class="btn-download">Download</button></a>
+                            <p class="guideline-date" style="">
+                                <time datetime="2023-01-10">January 10, 2023</time>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PDF Item 2 -->
+                <div class="col-xl-4 col-md-6 pdf-item">
+                    <div class="pdf-wrap">
+                        <img src="~/assets/pdf/fitness.jpg" alt="PDF Image 2" class="img-fluid">
+                        <div class="pdf-info">
+                            <h4><a href="~/assets/pdf/Guide_Fitness.pdf" download>Fitness Sugesstion </a></h4>
+                            <p>Lorem ipsum, dolor sit amet consectetur</p>
+                            <a href="~/assets/pdf/Guide_Fitness.pdf" download><button class="btn-download">Download</button></a>
+                            <p class="guideline-date" style="">
+                                <time datetime="2023-01-10">January 10, 2023</time>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PDF Item 3 -->
+                <div class="col-xl-4 col-md-6 pdf-item">
+                    <div class="pdf-wrap">
+                        <img src="~/assets/pdf/medical-device-standards.jpg" alt="PDF Image 3" class="img-fluid">
+                        <div class="pdf-info">
+                            <h4><a href="~/assets/pdf/MedicalRequirement.pdf" download>Medical Requirements</a></h4>
+                            <p>Lorem ipsum, dolor sit amet consectetur</p>
+                            <a href="~/assets/pdf/MedicalRequirement.pdf" download><button class="btn-download">Download</button></a>
+                            <p class="guideline-date" style="">
+                                <time datetime="2023-01-10">January 10, 2023</time>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PDF Item 4 -->
+                <div class="col-xl-4 col-md-6 pdf-item">
+                    <div class="pdf-wrap">
+                        <img src="~/assets/pdf/Enrollement.jpg" alt="PDF Image 4" class="img-fluid">
+                        <div class="pdf-info">
+                            <h4><a href="~/assets/pdf/Dartaa_Prakriya.pdf" download>Enrollement Process</a></h4>
+                            <p>Lorem ipsum, dolor sit amet consectetur</p>
+                            <a href="~/assets/pdf/Dartaa_Prakriya.pdf" download><button class="btn-download">Download</button></a>
+                            <p class="guideline-date" style="">
+                                <time datetime="2023-01-10">January 10, 2023</time>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PDF Item 5 -->
+                <div class="col-xl-4 col-md-6 pdf-item">
+                    <div class="pdf-wrap">
+                        <img src="~/assets/pdf/system.jpg" alt="PDF Image 5" class="img-fluid">
+                        <div class="pdf-info">
+                            <h4><a href="~/assets/pdf/Attendance_Criteria.pdf" download>System guidlines</a></h4>
+                            <p>Lorem ipsum, dolor sit amet consectetur</p>
+                            <a href="~/assets/pdf/Attendance_Criteria.pdf" download><button class="btn-download">Download</button></a>
+                            <p class="guideline-date" style="">
+                                <time datetime="2023-01-10">January 10, 2023</time>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PDF Item 6 -->
+                <div class="col-xl-4 col-md-6 pdf-item">
+                    <div class="pdf-wrap">
+                        <img src="~/assets/pdf/Evaluation.png" alt="PDF Image 6" class="img-fluid">
+                        <div class="pdf-info">
+                            <h4><a href="~/assets/pdf/Attendance_Criteria.pdf" download>Evaluation Results</a></h4>
+                            <p>Lorem ipsum, dolor sit amet consectetur</p>
+                            <a href="~/assets/pdf/Attendance_Criteria.pdf" download><button class="btn-download">Download</button></a>
+                            <p class="guideline-date" style="">
+                                <time datetime="2023-01-10">January 10, 2023</time>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- End pdf list -->
+
+        </div>
+    </section><!-- End PDF Download Section -->
+
+
+
+
+    <!-- ======= Testimonials Section ======= -->
+    <section id="testimonials" class="testimonials">
+        <div class="container" data-aos="fade-up">
+
+            <div class="section-header">
+                <h2>Testimonials</h2>
+                <p>Voluptatem quibusdam ut ullam perferendis repellat non ut consequuntur est eveniet deleniti fignissimos eos quam</p>
+            </div>
+
+            <div class="slides-3 swiper" data-aos="fade-up" data-aos-delay="100">
+                <div class="swiper-wrapper">
+
+                    <div class="swiper-slide">
+                        <div class="testimonial-wrap">
+                            <div class="testimonial-item">
+                                <div class="d-flex align-items-center">
+                                    <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img flex-shrink-0" alt="">
+                                    <div>
+                                        <h3>Saul Goodman</h3>
+                                        <h4>Ceo &amp; Founder</h4>
+                                        <div class="stars">
+                                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p>
+                                    <i class="bi bi-quote quote-icon-left"></i>
+                                    Proin iaculis purus consequat sem cure digni ssim donec porttitora entum suscipit rhoncus. Accusantium quam, ultricies eget id, aliquam eget nibh et. Maecen aliquam, risus at semper.
+                                    <i class="bi bi-quote quote-icon-right"></i>
+                                </p>
+                            </div>
+                        </div>
+                    </div><!-- End testimonial item -->
+
+                    <div class="swiper-slide">
+                        <div class="testimonial-wrap">
+                            <div class="testimonial-item">
+                                <div class="d-flex align-items-center">
+                                    <img src="assets/img/testimonials/testimonials-2.jpg" class="testimonial-img flex-shrink-0" alt="">
+                                    <div>
+                                        <h3>Sara Wilsson</h3>
+                                        <h4>Designer</h4>
+                                        <div class="stars">
+                                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p>
+                                    <i class="bi bi-quote quote-icon-left"></i>
+                                    Export tempor illum tamen malis malis eram quae irure esse labore quem cillum quid cillum eram malis quorum velit fore eram velit sunt aliqua noster fugiat irure amet legam anim culpa.
+                                    <i class="bi bi-quote quote-icon-right"></i>
+                                </p>
+                            </div>
+                        </div>
+                    </div><!-- End testimonial item -->
+
+                    <div class="swiper-slide">
+                        <div class="testimonial-wrap">
+                            <div class="testimonial-item">
+                                <div class="d-flex align-items-center">
+                                    <img src="assets/img/testimonials/testimonials-3.jpg" class="testimonial-img flex-shrink-0" alt="">
+                                    <div>
+                                        <h3>Jena Karlis</h3>
+                                        <h4>Store Owner</h4>
+                                        <div class="stars">
+                                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p>
+                                    <i class="bi bi-quote quote-icon-left"></i>
+                                    Enim nisi quem export duis labore cillum quae magna enim sint quorum nulla quem veniam duis minim tempor labore quem eram duis noster aute amet eram fore quis sint minim.
+                                    <i class="bi bi-quote quote-icon-right"></i>
+                                </p>
+                            </div>
+                        </div>
+                    </div><!-- End testimonial item -->
+
+                    <div class="swiper-slide">
+                        <div class="testimonial-wrap">
+                            <div class="testimonial-item">
+                                <div class="d-flex align-items-center">
+                                    <img src="assets/img/testimonials/testimonials-4.jpg" class="testimonial-img flex-shrink-0" alt="">
+                                    <div>
+                                        <h3>Matt Brandon</h3>
+                                        <h4>Freelancer</h4>
+                                        <div class="stars">
+                                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p>
+                                    <i class="bi bi-quote quote-icon-left"></i>
+                                    Fugiat enim eram quae cillum dolore dolor amet nulla culpa multos export minim fugiat minim velit minim dolor enim duis veniam ipsum anim magna sunt elit fore quem dolore.
+                                    <i class="bi bi-quote quote-icon-right"></i>
+                                </p>
+                            </div>
+                        </div>
+                    </div><!-- End testimonial item -->
+
+                    <div class="swiper-slide">
+                        <div class="testimonial-wrap">
+                            <div class="testimonial-item">
+                                <div class="d-flex align-items-center">
+                                    <img src="assets/img/testimonials/testimonials-5.jpg" class="testimonial-img flex-shrink-0" alt="">
+                                    <div>
+                                        <h3>John Larson</h3>
+                                        <h4>Entrepreneur</h4>
+                                        <div class="stars">
+                                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p>
+                                    <i class="bi bi-quote quote-icon-left"></i>
+                                    Quis quorum aliqua sint quem legam fore sunt eram irure aliqua veniam tempor noster veniam enim culpa labore duis sunt culpa nulla illum cillum fugiat legam esse veniam culpa fore.
+                                    <i class="bi bi-quote quote-icon-right"></i>
+                                </p>
+                            </div>
+                        </div>
+                    </div><!-- End testimonial item -->
+
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+
+        </div>
+    </section><!-- End Testimonials Section -->
+    <!-- ======= Frequently Asked Questions Section ======= -->
+    <section id="faq" class="faq">
+        <div class="container" data-aos="fade-up">
+
+            <div class="row gy-4">
+
+                <div class="col-lg-4">
+                    <div class="content px-xl-5">
+                        <h3>Frequently Asked <strong>Questions</strong></h3>
+                        <p>
+                            These questions reflect a broad range of interests and concerns for individuals considering a career in 
+                            the army or police force, as well as for those seeking to understand the roles and responsibilities of 
+                            these professions.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+
+                    <div class="accordion accordion-flush" id="faqlist" data-aos="fade-up" data-aos-delay="100">
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-content-1">
+                                    <span class="num">1.</span>
+                                    How do I join the army or police?
+                                </button>
+                            </h3>
+                            <div id="faq-content-1" class="accordion-collapse collapse" data-bs-parent="#faqlist">
+                                <div class="accordion-body">
+                                    <span class="num">Ans. </span>
+                                    To join the army, you need to meet age, education, and physical fitness requirements, and pass the ASVAB test. 
+                                    Contact a recruiter to start the process. To join the police, you must be at least 21, have a high school diploma or 
+                                    GED, and pass written, physical, and psychological tests.Apply through your local police department.
+                                </div>
+                            </div>
+                        </div><!-- # Faq item-->
+
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-content-2">
+                                    <span class="num">2.</span>
+                                    What does police academy training involve?
+                                    </button>
+                            </h3>
+                            <div id="faq-content-2" class="accordion-collapse collapse" data-bs-parent="#faqlist">
+                                <div class="accordion-body">
+                                    Police academy training usually lasts between 12 to 24 weeks and covers various subjects, including criminal law, traffic law, self-defense, firearms training, emergency driving, physical fitness, and ethics. Cadets also receive hands-on training through simulations and practical exercises.
+                                </div>
+                            </div>
+                        </div><!-- # Faq item-->
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-content-3">
+                                    <span class="num">3.</span>
+                                    What is the training like in the army and police academy?
+                                </button>
+                            </h3>
+                            <div id="faq-content-3" class="accordion-collapse collapse" data-bs-parent="#faqlist">
+                                <div class="accordion-body">
+                                    Starting salaries for police officers vary by location and department, but the average starting salary is around $50,000 per year. Benefits often include health insurance, retirement plans, paid vacation, sick leave, and opportunities for overtime pay.
+                                    Many departments also offer tuition reimbursement and career advancement programs.
+                                </div>
+                            </div>
+                        </div><!-- # Faq item-->
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-content-4">
+                                    <span class="num">4.</span>
+                                    What are the key responsibilities of a police officer?
+                                </button>
+                            </h3>
+                            <div id="faq-content-4" class="accordion-collapse collapse" data-bs-parent="#faqlist">
+                                <div class="accordion-body">
+                                    Police officers are responsible for maintaining public order, enforcing laws, preventing and investigating crimes, responding to emergencies, and protecting life and property. Their duties also include patrolling neighborhoods, issuing citations, making arrests,
+                                    writing reports, and testifying in court.
+                                </div>
+                            </div>
+                        </div><!-- # Faq item-->
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-content-5">
+                                    <span class="num">5.</span>
+                                    What are the different units and specialties within the police force?
+                                </button>
+                            </h3>
+                            <div id="faq-content-5" class="accordion-collapse collapse" data-bs-parent="#faqlist">
+                                <div class="accordion-body">
+                                    Police departments have various units and specialties, such as patrol, traffic, K-9 unit, SWAT, narcotics, homicide, cybercrime, community policing, and juvenile services. Each unit requires specific skills and training, and officers can apply for these positions after gaining experience on the force.
+                                </div>
+                            </div>
+                        </div><!-- # Faq item-->
+
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-content-6">
+                                    <span class="num">6.</span>
+                                    What are the physical and psychological requirements for becoming a police officer?
+                                </button>
+                            </h3>
+                            <div id="faq-content-6" class="accordion-collapse collapse" data-bs-parent="#faqlist">
+                                <div class="accordion-body">
+                                    Physical requirements include passing a fitness test that measures strength, endurance, and agility. Psychological evaluations 
+                                    assess an applicant's mental health and suitability for police work. These evaluations ensure that candidates can handle the stress
+                                    and demands of the job.
+                                </div>
+                            </div>
+                        </div><!-- # Faq item-->
+                        <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-content-7">
+                                <span class="num">7.</span>
+                                What is the starting salary and what benefits do police officers receive?
+                            </button>
+                        </h3>
+                        <div id="faq-content-7" class="accordion-collapse collapse" data-bs-parent="#faqlist">
+                            <div class="accordion-body">
+                                Starting salaries for police officers vary by location and department, but the average starting salary is around $50,000 per year. 
+                                Benefits often include health insurance, retirement plans, paid vacation, sick leave, and opportunities for overtime pay. Many departments
+                                also offer tuition reimbursement and
+                                career advancement programs.
+                            </div>
+                        </div>
+                    </div><!-- # Faq item-->
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section><!-- End Frequently Asked Questions Section -->

@@ -1,0 +1,104 @@
+﻿@using ABKS_project.Areas.Ecommerce.Models
+@model IEnumerable<Order>
+
+@{
+    ViewData["Title"] = "Your Orders";
+}
+
+@if (TempData["Order_Success"] != null)
+{
+    <div class="alert alert-success text-center" role="alert">
+        @TempData["Order_Success"]
+    </div>
+}
+
+<style>
+    h5 {
+        font-size: 24px; /* Larger font size */
+        font-weight: bold; /* Bold font */
+        color: #ff5722; /* Orange color */
+        text-align: center; /* Center alignment */
+        background-color: #f1f1f1; /* Light grey background */
+        padding: 10px; /* Padding for spacing */
+        border-radius: 5px; /* Rounded corners */
+        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+        margin-top:6rem !important; /* Subtle shadow */
+    }</style>
+<div class="myorders" style="margin: 0 100px;">
+    <h5 >Your Orders</h5>
+<table class="table table-hover table-bordered text-center">
+    <thead class="thead-dark">
+        <tr>
+            <th><i class=""></i> Create Date</th>
+            <th><i class="fas fa-info-circle"></i> Status</th>
+            <th><i class="fas fa-user"></i> Name</th>
+            @* <th><i class="fas fa-envelope"></i> Email</th>
+            <th><i class="fas fa-phone"></i> Mobile Number</th> *@
+            <th><i class="fas fa-map-marker-alt"></i> Address</th>
+            <th><i class="fas fa-credit-card"></i> Payment Method</th>
+            @* <th><i class="fas fa-check"></i> Is Paid</th> *@
+           @*  <th><i class="fas fa-rupee-sign"></i> Total</th> *@
+            <th><i class="fas fa-info-circle"></i> Details</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var order in Model)
+        {
+            var orderTotal = order.OrderDetails.Sum(od => od.Quantity * od.UnitPrice);
+
+            <tr>
+                <td>@order.CreateDate</td>
+                <td>@order.OrderStatus.StatusName</td>
+                <td>@order.Name</td>
+                @* <td>@order.Email</td>
+                <td>@order.MobileNumber</td> *@
+                <td>@order.Address</td>
+                <td>@order.PaymentMethod</td>
+                @* <td>@(order.IsPaid ? "Paid" : "Not Paid")</td>
+                <td>Rs @orderTotal.ToString("N2")</td> *@
+                <td>
+                    <button class="btn btn-info" type="button" data-toggle="collapse" data-target="#details-@order.Id" aria-expanded="false" aria-controls="details-@order.Id">
+                        View Details
+                    </button>
+                </td>
+            </tr>
+            <tr class="collapse" id="details-@order.Id">
+                <td colspan="11">
+                    <table class="table table-sm table-bordered">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Product Image</th>
+                                <th>Product Name</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var detail in order.OrderDetails)
+                            {
+                                <tr>
+                                    <td>
+                                        <img src="~/Images/Products/@detail.Product.ProductImg" alt="Product Image" style="max-width: 100px; max-height: 100px;">
+                                    </td>
+                                    <td>@detail.Product.ProductName</td>
+                                    <td>@detail.Quantity</td>
+                                    <td>Rs @detail.UnitPrice</td>
+                                    <td>Rs @(detail.Quantity * detail.UnitPrice)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+</div>
+
+<!-- Ensure Bootstrap and FontAwesome CSS and JS are included -->
+<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
